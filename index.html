@@ -767,7 +767,11 @@ function showSuspensionAnnouncement(message) {
     document.querySelector('main').prepend(ann);
   }
   ann.innerHTML = `
+<<<<<<< Updated upstream
     <strong style="font-size: 2.0rem; display: block; margin-bottom: 30px; letter-spacing: 2px;">
+=======
+    <strong style="font-size: 2.2rem; display: block; margin-bottom: 30px; letter-spacing: 2px;">
+>>>>>>> Stashed changes
       ⚠️ TRIPS SUSPENSION ANNOUNCEMENT
     </strong>
     <div style="font-size: 1.85rem; margin: 25px 0; line-height: 1.4;">
@@ -790,7 +794,11 @@ function hideSuspensionAnnouncement() {
   document.querySelectorAll('.section-title').forEach(t => t.style.display = 'block');
 }
 
+<<<<<<< Updated upstream
 // ==================== UPDATE DASHBOARD (Simple & Stable) ====================
+=======
+// ==================== UPDATE DASHBOARD ====================
+>>>>>>> Stashed changes
 function updateDashboard(ramps, incoming, suspension, message){
   if (suspension === "yes" || suspension === true || suspension === "true") {
     showSuspensionAnnouncement(message);
@@ -798,6 +806,7 @@ function updateDashboard(ramps, incoming, suspension, message){
   }
   hideSuspensionAnnouncement();
 
+<<<<<<< Updated upstream
   const a = document.getElementById('activeBody');
   const i = document.getElementById('incomingBody');
 
@@ -832,6 +841,62 @@ function updateDashboard(ramps, incoming, suspension, message){
     row.style.cursor = "pointer";
     i.appendChild(row);
   });
+=======
+  const activeBody = document.getElementById('activeBody');
+  const incomingBody = document.getElementById('incomingBody');
+
+  // Fade out
+  activeBody.style.opacity = '0';
+  incomingBody.style.opacity = '0';
+
+  setTimeout(() => {
+    // Clear existing rows WITHOUT innerHTML
+    while (activeBody.firstChild) {
+      activeBody.removeChild(activeBody.firstChild);
+    }
+    while (incomingBody.firstChild) {
+      incomingBody.removeChild(incomingBody.firstChild);
+    }
+
+    // Build Active Vessels
+    ramps.forEach(r => {
+      const isLate = isDelayed(r["ETD Date and Time"]);
+      const row = document.createElement('tr');
+      
+      row.innerHTML = `
+        <td>${r["Ramp Num"]||"—"}</td>
+        <td>${r["Vessel Name"]||"—"}</td>
+        <td>${r["Shipping Lines"]||"—"}</td>
+        <td>${r["Origin"]||"—"}</td>
+        <td>${r["Next Port"]||"—"}</td>
+        <td class="${isLate ? 'delayed-etd' : ''}">${formatTIME(r["ETD Date and Time"])}</td>
+        <td><span class="status ${r["Status"]?.toLowerCase().replace(/\s+/g,'-')||''}">${r["Status"]||"—"}</span></td>`;
+
+      row.addEventListener('click', () => showDialog(r));
+      row.style.cursor = "pointer";
+      activeBody.appendChild(row);
+    });
+
+    // Build Incoming Vessels
+    incoming.forEach(r => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${r["Vessel Name"]||"—"}</td>
+        <td>${r["Shipping Lines"]||"—"}</td>
+        <td>${r["Last Port"]||"—"}</td>
+        <td>${r["Origin"]||"—"}</td>
+        <td>${formatTIME(r["ETA Date and Time"])}</td>`;
+
+      row.addEventListener('click', () => showDialog(r));
+      row.style.cursor = "pointer";
+      incomingBody.appendChild(row);
+    });
+
+    // Fade in
+    activeBody.style.opacity = '1';
+    incomingBody.style.opacity = '1';
+  }, 160);
+>>>>>>> Stashed changes
 }
 
 // ==================== SVG WATCHER ====================
@@ -853,7 +918,11 @@ function initSVGWatcher(){
 
 // ==================== FETCH ====================
 async function fetchJSON() {
+<<<<<<< Updated upstream
 
+=======
+  
+>>>>>>> Stashed changes
   const apiUrl = "https://api.github.com/repos/reyvincentestayan10-afk/matnog-dashboard/contents/dashboard_data.json";
 
   try {
